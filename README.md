@@ -3,6 +3,12 @@
 A clickable design prototype of the SketchUp **Welcome Window 2027** concept, built from the
 Figma file *Welcome Window 2027*, plus a **Storybook** of its parts. All data is sample data.
 
+**Live:** [Prototype](https://salvatorereda.github.io/Welcome-Window-3.0/) ·
+[Storybook](https://salvatorereda.github.io/Welcome-Window-3.0/storybook/)
+
+Both are rebuilt and published to GitHub Pages on every push to `main`
+(`.github/workflows/pages.yml`).
+
 ## What's here
 
 | Folder | What it is |
