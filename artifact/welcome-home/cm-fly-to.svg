@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Comment Fly too_LM">
+<mask id="stroke0_0_521" fill="white">
+<path d="M19 9C19 12.1861 13.004 22.0011 13.004 22.0011L12 22L11 22.0011C11 22.0011 5 12.1861 5 9C5 5 8 2 12 2C16 2 19 5 19 9Z"/>
+</mask>
+<path id="Ellipse 285" d="M19 9C19 5 16 2 12 2C8 2 5 5 5 9C5 12.1861 11 22.0011 11 22.0011L12 22L13.004 22.0011C13.004 22.0011 19 12.1861 19 9Z" stroke-width="2" stroke="#0E416C" mask="url(#stroke0_0_521)"/>
+<mask id="stroke1_0_521" fill="white">
+<path d="M8 8.49121C8 6.83436 9.34315 5.49121 11 5.49121H13C14.6569 5.49121 16 6.83436 16 8.49121V9.49121C16 11.1481 14.6569 12.4912 13 12.4912H8V8.49121Z"/>
+</mask>
+<path id="Message" d="M8 12.4912H13C14.6569 12.4912 16 11.1481 16 9.49121V8.49121C16 6.83436 14.6569 5.49121 13 5.49121H11C9.34315 5.49121 8 6.83436 8 8.49121V12.4912Z" stroke-width="2" stroke="#0E416C" mask="url(#stroke1_0_521)"/>
+</g>
+</svg>

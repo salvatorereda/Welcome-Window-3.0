@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Profile Pic">
+<g id="Profile Pic_2">
+<ellipse cx="30" cy="29.6672" rx="30" ry="29.5082" fill="#DCEDF9"/>
+<mask id="stroke0_0_17" fill="white">
+<path d="M60 29.6672C60 45.9641 46.5685 59.1754 30 59.1754C13.4315 59.1754 0 45.9641 0 29.6672C0 13.3702 13.4315 0.158972 30 0.158972C46.5685 0.158972 60 13.3702 60 29.6672Z"/>
+</mask>
+<ellipse cx="30" cy="29.6672" rx="30" ry="29.5082" stroke-width="2" stroke="#0063A3" mask="url(#stroke0_0_17)"/>
+</g>
+</g>
+</svg>
