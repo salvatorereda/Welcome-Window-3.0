@@ -517,6 +517,8 @@ type NavItem = {
   icon: ReactNode;
   activeIcon?: ReactNode;
   href?: string;
+  /** Red count bubble after the label (Figma 106:61822, "Whats New"). */
+  badge?: number;
 };
 
 const NAV: { heading: string; items: NavItem[] }[] = [
@@ -532,7 +534,7 @@ const NAV: { heading: string; items: NavItem[] }[] = [
   {
     heading: "MORE",
     items: [
-      { id: "whats-new", label: "Whats New", icon: <Img src="whats-new.svg" />, activeIcon: <Img src="whats-new-active.png" /> },
+      { id: "whats-new", label: "Whats New", icon: <Img src="whats-new.svg" />, activeIcon: <Img src="whats-new-active.png" />, badge: 1 },
       { id: "learn", label: "Learn", icon: <LearnIcon />, href: LEARN_URL },
       { id: "feedback", label: "Feedback", icon: <Img src="feedback.svg" /> },
       { id: "preferences", label: "Settings", icon: <Img src="settings.svg" /> },
@@ -570,7 +572,16 @@ function NavRow({
       <span className="text-[11px] font-bold text-[#0063a3]">
         {item.label}
         {item.href && <span className="sr-only"> (opens in a new tab)</span>}
+        {item.badge ? <span className="sr-only">, {item.badge} new</span> : null}
       </span>
+      {item.badge ? (
+        <span
+          aria-hidden
+          className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#ff0404] text-[13px] font-semibold leading-none text-white"
+        >
+          {item.badge}
+        </span>
+      ) : null}
     </>
   );
   if (item.href) {
@@ -627,7 +638,7 @@ function HeaderMain({ onHome }: { onHome: () => void }) {
         <img alt="" src={A("logo-mark.svg")} style={{ width: 23.66, height: 25.735 }} />
         <img alt="SketchUp" src={A("logo-word.svg")} style={{ width: 97.785, height: 21.216 }} />
       </button>
-      <div className="flex w-[201px] items-start justify-between">
+      <div className="flex items-start gap-[45px]">
         <button
           ref={btn}
           type="button"
@@ -642,12 +653,6 @@ function HeaderMain({ onHome }: { onHome: () => void }) {
             <img alt="" src={A("chat-b.svg")} className="absolute -scale-x-100" style={{ left: 2.67, top: 4.01, width: 18.7, height: 14.69 }} />
           </span>
           <Badge n={4} style={{ left: 18.5, top: 0 }} />
-        </button>
-        <button type="button" aria-label="Notifications, 1 unread" className="relative h-[37px] w-[33px]">
-          <span className="absolute left-0 top-3">
-            <Img src="notifications.svg" />
-          </span>
-          <Badge n={1} style={{ left: 15, top: 0 }} />
         </button>
         <ProfileMenu />
       </div>
