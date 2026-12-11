@@ -953,7 +953,20 @@ type ListItem = {
   status: StatusIcon;
   storage: StorageIcon;
   onOpen?: () => void;
+  /** Shared With Me rows (Figma 106:62051): sharer avatar before the location, deck thumbnail. */
+  sharedBy?: boolean;
 };
+
+/** Sharer avatar: 18px circular portrait inside a 22px slot (Figma "Maria Lopez"). */
+function SharerAvatar() {
+  return (
+    <span className="flex size-[22px] shrink-0 items-center justify-center" aria-hidden>
+      <span className="relative size-[18px] overflow-hidden rounded-full bg-[#d9d9d9]">
+        <img alt="" src={A("avatar-face.svg")} className="absolute left-0 top-0 h-[101%] w-[97.3%] max-w-none" />
+      </span>
+    </span>
+  );
+}
 
 const STORAGE_ICON: Record<StorageIcon, () => ReactNode> = {
   "local-folder": () => <LocalFolderIcon />,
@@ -994,23 +1007,27 @@ function ListRow({ item }: { item: ListItem }) {
       )}
     </span>
   );
+  const thumb = item.sharedBy ? "deck-thumb.svg" : "list-thumb.svg";
   return (
     <li className="flex items-center gap-6 border-b border-[#cbcdd6] py-2">
       {item.onOpen ? (
         <button type="button" onClick={item.onOpen} className="group flex min-w-0 flex-1 items-center gap-3 text-left sm:w-[325px] sm:flex-none">
-          <Img src="list-thumb.svg" className="size-[58px] rounded-[3px]" />
+          <Img src={thumb} className="size-[58px] rounded-[3px]" />
           <span className="min-w-0 group-hover:underline">{name}</span>
         </button>
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-3 sm:w-[325px] sm:flex-none">
-          <Img src="list-thumb.svg" className="size-[58px] rounded-[3px]" />
+          <Img src={thumb} className="size-[58px] rounded-[3px]" />
           {name}
         </div>
       )}
-      <div className="hidden min-w-0 flex-1 text-[10px] leading-[13px] text-[#363545] sm:block">
-        {item.location.map((line) => (
-          <div key={line}>{line}</div>
-        ))}
+      <div className="hidden min-w-0 flex-1 items-center gap-2 text-[10px] leading-[13px] text-[#363545] sm:flex">
+        {item.sharedBy && <SharerAvatar />}
+        <div className="min-w-0">
+          {item.location.map((line) => (
+            <div key={line}>{line}</div>
+          ))}
+        </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
         <span title={item.status === "shared" ? "Shared with others" : "Server location"}>
@@ -1053,14 +1070,27 @@ const MY_FILES: ListItem[] = [
   { id: "m9", name: "Link Shared File_View Scenes Access.skp", badge: "View Scenes", location: SHARED_PATH, status: "shared", storage: "cloud" },
 ];
 
-const SHARED_WITH_ME: ListItem[] = [
-  { id: "w1", name: "Shared File on Trimble Connect.skp", badge: "Can edit", location: SHARED_PATH, status: "shared", storage: "cloud-download" },
-  { id: "w2", name: "Private Shared File_Comment Access.skp", badge: "Comment", location: SHARED_PATH, status: "shared", storage: "cloud" },
-  { id: "w3", name: "Private Shared File_View Scenes Access.skp", badge: "View", location: SHARED_PATH, status: "shared", storage: "cloud" },
-  { id: "w4", name: "Private Shared File_Edit Access.skp", badge: "Can edit", location: SHARED_PATH, status: "shared", storage: "cloud-upload" },
-  { id: "w5", name: "Link Shared File_View Model Access.skp", badge: "View", location: SHARED_PATH, status: "shared", storage: "cloud" },
-  { id: "w6", name: "Link Shared File_View Scenes Access.skp", badge: "Can edit", location: SHARED_PATH, status: "shared", storage: "cloud" },
-];
+const SHARED_WITH_ME_PATH = ["Shared >", "Public Access Link"];
+
+/** Shared With Me tab rows (Figma 106:62051). */
+const SHARED_WITH_ME: ListItem[] = (
+  [
+    ["w1", "Shared File on Trimble Connect.skp", "Can edit", "cloud-download"],
+    ["w2", "Private Shared File_Comment Access.skp", "Comment", "cloud"],
+    ["w3", "Private Shared File_View Scenes Access.skp", "View", "cloud"],
+    ["w4", "Private Shared File_Edit Access.skp", "Can edit", "cloud-upload"],
+    ["w5", "Link Shared File_View Model Access.skp", "View", "cloud"],
+    ["w6", "Link Shared File_View Scenes Access.skp", "Can edit", "cloud"],
+  ] as const
+).map(([id, name, badge, storage]) => ({
+  id,
+  name,
+  badge,
+  location: SHARED_WITH_ME_PATH,
+  status: "rings",
+  storage,
+  sharedBy: true,
+}));
 
 type Project = { slug: string; name: string; region: string };
 
